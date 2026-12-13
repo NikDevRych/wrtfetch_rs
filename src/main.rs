@@ -51,11 +51,16 @@ fn main() {
     println!("{unix_name}");
     println!("{bar}");
     println!("{:<12} {}", "Model:", model.trim());
-    println!("{:<12} {}", "Firmware", description.trim());
-    println!("{:<12} {}", "Kernel", kernel);
-    println!("{:<12} {}", "Architecture", arch);
-    println!("{:<12} {}", "Uptime", uptime_str);
-    println!("{:<12} {} MiB / {} MiB", "Memory", mem_used / 1024, mem_total / 1024);
+    println!("{:<12} {}", "Firmware:", description.trim());
+    println!("{:<12} {}", "Kernel:", kernel);
+    println!("{:<12} {}", "Architecture:", arch);
+    println!("{:<12} {}", "Uptime:", uptime_str);
+    println!(
+        "{:<12} {} MiB / {} MiB",
+        "Memory:",
+        mem_used / 1024,
+        mem_total / 1024
+    );
 }
 
 fn read_path(path: &str) -> String {
@@ -63,7 +68,8 @@ fn read_path(path: &str) -> String {
 }
 
 fn read_memory(content: &str, info_name: &str) -> u32 {
-    content.lines()
+    content
+        .lines()
         .find_map(|val| {
             let mem_str = val.strip_prefix(info_name)?;
             let mem_str = mem_str.split_ascii_whitespace().next()?;
