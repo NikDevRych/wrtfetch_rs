@@ -77,7 +77,7 @@ fn read_uptime_str() -> String {
             (days, hours, minutes, seconds)
         })
         .map(|(days, hours, minutes, seconds)| {
-            format!("{days} days, {hours} hours, {minutes} minutes, {seconds} seconds")
+            format!("{days}d, {hours}h, {minutes}m, {seconds}s")
         })
         .unwrap_or_else(|| "Unknown".to_string())
 }
